@@ -36,25 +36,25 @@ exports.getAllIncidents = async (req, res) => {
     }
 };
 
+// Helper to build flexible ID query matching Numbers, Strings, and ObjectIDs
+const buildIdQuery = (id) => {
+    const conditions = [{ id: id }, { id: String(id) }];
+    if (!isNaN(id)) {
+        conditions.push({ id: Number(id) });
+    }
+    if (typeof id === 'string' && id.match(/^[0-9a-fA-F]{24}$/)) {
+        conditions.push({ _id: id });
+    }
+    return { $or: conditions };
+};
+
 // @desc    Display one record by ID
 // @route   GET /api/items/:id  OR  GET /api/incidents/:id
 // @access  Public
 exports.getIncidentById = async (req, res) => {
     try {
         const { id } = req.params;
-        let incident = null;
-
-        // Try searching by custom numeric id or by Mongoose _id
-        const isNumeric = !isNaN(id);
-        if (isNumeric) {
-            incident = await Incident.findOne({ id: Number(id) });
-        }
-        if (!incident && id.match(/^[0-9a-fA-F]{24}$/)) {
-            incident = await Incident.findById(id);
-        }
-        if (!incident) {
-            incident = await Incident.findOne({ id: id });
-        }
+        const incident = await Incident.findOne(buildIdQuery(id));
 
         if (!incident) {
             return res.status(404).json({ success: false, error: `Incident not found with ID ${id}` });
@@ -109,16 +109,7 @@ exports.updateIncident = async (req, res) => {
         const { id } = req.params;
         const updateData = { ...req.body };
 
-        let query = {};
-        if (!isNaN(id)) {
-            query = { $or: [{ id: Number(id) }, { id: id }] };
-        } else if (id.match(/^[0-9a-fA-F]{24}$/)) {
-            query = { _id: id };
-        } else {
-            query = { id: id };
-        }
-
-        const updatedIncident = await Incident.findOneAndUpdate(query, updateData, {
+        const updatedIncident = await Incident.findOneAndUpdate(buildIdQuery(id), updateData, {
             new: true,
             runValidators: true
         });
@@ -141,16 +132,7 @@ exports.deleteIncident = async (req, res) => {
     try {
         const { id } = req.params;
 
-        let query = {};
-        if (!isNaN(id)) {
-            query = { $or: [{ id: Number(id) }, { id: id }] };
-        } else if (id.match(/^[0-9a-fA-F]{24}$/)) {
-            query = { _id: id };
-        } else {
-            query = { id: id };
-        }
-
-        const deletedIncident = await Incident.findOneAndDelete(query);
+        const deletedIncident = await Incident.findOneAndDelete(buildIdQuery(id));
 
         if (!deletedIncident) {
             return res.status(404).json({ success: false, error: `Cannot delete: No incident found with ID ${id}` });

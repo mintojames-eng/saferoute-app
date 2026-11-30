@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 // Mongoose Schema for Incident / Road Hazard Management
 const incidentSchema = new mongoose.Schema({
     id: {
-        type: Number,
+        type: mongoose.Schema.Types.Mixed,
         default: () => Date.now()
     },
     name: {
