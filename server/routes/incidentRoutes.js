@@ -14,8 +14,9 @@ router.route('/')
     .post(createIncident);     // POST /api/items
 
 router.route('/:id')
-    .get(getIncidentById)      // GET /api/items/:id
-    .put(updateIncident)       // PUT /api/items/:id
-    .delete(deleteIncident);   // DELETE /api/items/:id
+    .get(getIncidentById)      // GET /api/items/:id (Read One)
+    .put(updateIncident)       // PUT /api/items/:id (Update Record)
+    .patch(updateIncident)     // PATCH /api/items/:id (Partial Update Record)
+    .delete(deleteIncident);   // DELETE /api/items/:id (Delete Record)
 
 module.exports = router;

@@ -76,16 +76,21 @@ const runTests = async () => {
         const singleRes = await request('GET', `/api/items/${createdId}`);
         console.log(`✅ [${singleRes.status}] GET /api/items/:id -> Retrieved: "${singleRes.data.name}"`);
 
-        // 6. PUT /api/items/:id (Update record - Step 6)
+        // 6. PUT /api/items/:id (Full Update record - Step 6)
         const updateData = { road: "Repaired / Good", risk: "Low", accidents: 10 };
         const updateRes = await request('PUT', `/api/items/${createdId}`, updateData);
         console.log(`✅ [${updateRes.status}] PUT /api/items/:id -> Updated Risk: ${updateRes.data.risk}, Road: ${updateRes.data.road}`);
 
-        // 7. DELETE /api/items/:id (Delete record - Step 6)
+        // 7. PATCH /api/items/:id (Partial Update record)
+        const patchData = { traffic: "Low Density" };
+        const patchRes = await request('PATCH', `/api/items/${createdId}`, patchData);
+        console.log(`✅ [${patchRes.status}] PATCH /api/items/:id -> Patched Traffic: ${patchRes.data.traffic}`);
+
+        // 8. DELETE /api/items/:id (Delete record - Step 6)
         const deleteRes = await request('DELETE', `/api/items/${createdId}`);
         console.log(`✅ [${deleteRes.status}] DELETE /api/items/:id -> ${deleteRes.data.message}`);
 
-        // 8. GET /bangalore-areas (55+ localities)
+        // 9. GET /bangalore-areas (55+ localities)
         const areasRes = await request('GET', '/bangalore-areas');
         console.log(`✅ [${areasRes.status}] GET /bangalore-areas -> ${areasRes.data.length} Bangalore localities`);
 
