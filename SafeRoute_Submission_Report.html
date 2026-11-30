@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeRoute AI - MERN Lab Project Submission Document</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f172a;
+      --accent: #0284c7;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      padding: 2.5rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #334155;
+    }
+
+    pre, code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      margin: 1rem 0;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.875em;
+      color: #0f172a;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .feature-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      background: #ffffff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      color: var(--secondary);
+    }
+
+    .qa-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .qa-box h4 {
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .qa-box p {
+      font-size: 0.9rem;
+      margin-bottom: 0;
+      color: #334155;
+    }
+
+    .print-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      z-index: 1000;
+    }
+
+    .print-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+      pre {
+        background: #f1f5f9;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn" onclick="window.print()">
+    🖨️ Print / Save as PDF
+  </button>
+
+  <div class="container">
+    <div class="header">
+      <span class="badge">Full-Stack MERN Project • Lab Submission</span>
+      <h1>🛡️ SafeRoute AI — Urban Road Safety Platform</h1>
+      <p style="color: var(--muted); margin-bottom: 0;">
+        Accident Blackspot Mapping, Dynamic CRUD Telematics, AI Copilot & CSV Reporting
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>Student Name</strong>
+          Minto James
+        </div>
+        <div class="meta-item">
+          <strong>Target Module</strong>
+          Blackspot Management (<code>incidents</code>)
+        </div>
+        <div class="meta-item">
+          <strong>Tech Stack</strong>
+          MongoDB, Express, React 19, Node.js
+        </div>
+        <div class="meta-item">
+          <strong>GitHub Repository</strong>
+          <a href="https://github.com/mintojames-eng/saferoute-app" target="_blank" style="color: var(--primary); text-decoration: none;">mintojames-eng/saferoute-app</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <h2>1. Project Architecture (Client-Server Split)</h2>
+    <p>
+      The system strictly implements the university rubric specification with a clean client-server MVC separation:
+    </p>
+    <pre><code>final saferoute ai/
+├── client/                     # React 19 + Vite + Tailwind CSS Frontend
+│   ├── src/
+│   │   ├── components/         # AiChatbot, IncidentMap, IncidentList, IncidentFormModal
+│   │   ├── App.jsx             # Master View Controller + CSV Exporter
+│   │   └── main.jsx
+│   └── package.json
+│
+├── server/                     # Node.js + Express + Mongoose Backend
+│   ├── database/db.js          # MongoDB Connection (mongodb://127.0.0.1:27017/saferoute)
+│   ├── models/Incident.js      # Mongoose Schema for Blackspots
+│   ├── routes/incidentRoutes.js # REST Endpoints (/api/items)
+│   ├── server.js               # Express Server + POST /api/chat
+│   ├── test_apis.js            # Automated Test Suite
+│   └── package.json
+│
+├── start_all.bat               # 🚀 1-Click Complete System Launcher
+└── Simple_Lab_Submission.md    # Lab Report & Viva Guide</code></pre>
+
+    <!-- Section 2 -->
+    <h2>2. Database & Schema Details</h2>
+    <p>
+      <strong>Database Engine:</strong> MongoDB Server v8.3 (Port <code>27017</code>) &nbsp;|&nbsp; 
+      <strong>Database:</strong> <code>saferoute</code> &nbsp;|&nbsp; 
+      <strong>Collection:</strong> <code>incidents</code>
+    </p>
+    <pre><code>// server/models/Incident.js
+const incidentSchema = new mongoose.Schema({
+  id: { type: Number, required: true, unique: true },
+  name: { type: String, required: true },
+  coords: { type: [Number], required: true }, // [latitude, longitude]
+  risk: { type: String, enum: ['High', 'Moderate', 'Low'], required: true },
+  type: { type: String, required: true },
+  road: { type: String, required: true },
+  traffic: { type: String, required: true },
+  accidents: { type: Number, default: 0 }
+}, { timestamps: true });</code></pre>
+
+    <!-- Section 3 -->
+    <h2>3. REST API Specification Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Description</th>
+          <th>Status Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>GET</strong></td>
+          <td><code>/status</code></td>
+          <td>MongoDB database health check</td>
+          <td><code>200 OK</code></td>
+        </tr>
+        <tr>
+          <td><strong>GET</strong></td>
+          <td><code>/api/items</code></td>
+          <td>Retrieve all blackspots (optional: <code>?risk=High</code>)</td>
+          <td><code>200 OK</code></td>
+        </tr>
+        <tr>
+          <td><strong>GET</strong></td>
+          <td><code>/api/items/:id</code></td>
+          <td>Retrieve single blackspot record by ID</td>
+          <td><code>200 OK</code></td>
+        </tr>
+        <tr>
+          <td><strong>POST</strong></td>
+          <td><code>/api/items</code></td>
+          <td>Create new incident with schema validation</td>
+          <td><code>201 Created</code></td>
+        </tr>
+        <tr>
+          <td><strong>PUT</strong></td>
+          <td><code>/api/items/:id</code></td>
+          <td>Update existing blackspot record</td>
+          <td><code>200 OK</code></td>
+        </tr>
+        <tr>
+          <td><strong>DELETE</strong></td>
+          <td><code>/api/items/:id</code></td>
+          <td>Delete blackspot record by ID</td>
+          <td><code>200 OK</code></td>
+        </tr>
+        <tr>
+          <td><strong>POST</strong></td>
+          <td><code>/api/chat</code></td>
+          <td>AI Copilot Chatbot query endpoint</td>
+          <td><code>200 OK</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Section 4 -->
+    <h2>4. Key System Features</h2>
+    
+    <div class="feature-card">
+      <h3>🔄 Full-Stack CRUD Synchronization (Step 11)</h3>
+      <p>Seamless communication between React 19 hooks (<code>useState</code>, <code>useEffect</code>, <code>useCallback</code>) and Express backend via Axios. Instant UI optimistic updates and toast notifications.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>🤖 SafeRoute AI Copilot Chatbot Assistant</h3>
+      <p>Floating glassmorphic assistant widget powered by live MongoDB aggregation. Features real-time typing animation, quick chips for Blackspots, Bangalore Flood Radar, Silk Board risk analysis, and emergency helplines.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>📥 1-Click CSV Blackspots Data Export</h3>
+      <p>Instant browser download of accident blackspots telematics into a formatted <code>.csv</code> spreadsheet with GPS coordinates, hazard categories, and annual crash counts for urban audits.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>🗺️ Interactive Leaflet Blackspot Map</h3>
+      <p>Geospatial visualization of Greater Bangalore accident hotspots with color-coded risk markers (Red for Critical, Amber for Moderate, Green for Low) and interactive telemetry popups.</p>
+    </div>
+
+    <!-- Section 5 -->
+    <h2>5. How to Run the Project</h2>
+    <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem;">
+      <h3 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 0.5rem;">🚀 1-Click Launcher (Recommended)</h3>
+      <p style="margin-bottom: 0;">Double-click <strong><code>start_all.bat</code></strong> inside <code>final saferoute ai</code>. It starts MongoDB, Express Server, Vite Frontend, and launches your browser automatically!</p>
+    </div>
+
+    <!-- Section 6 -->
+    <h2>6. Automated API Verification Output</h2>
+    <pre><code>==================================================
+  SafeRoute AI - REST API Automated Verification
+==================================================
+✅ [200] GET /status                    -> MongoDB Connected: true
+✅ [200] GET /api/items                 -> Total Records: 19
+✅ [200] GET /api/items?risk=High       -> Filtered Records: 6 High-Risk
+✅ [201] POST /api/items                -> Created Record ID: 999
+✅ [200] GET /api/items/999             -> Retrieved Record by ID
+✅ [200] PUT /api/items/999             -> Updated Record Successfully
+✅ [200] DELETE /api/items/999          -> Deleted Record Successfully
+✅ [200] POST /api/chat                 -> AI Copilot Response Generated
+==================================================
+  All REST Endpoints Passed (100% Success Rate)
+==================================================</code></pre>
+
+    <!-- Section 7 -->
+    <h2>7. Viva Voce Questions & Model Answers</h2>
+
+    <div class="qa-box">
+      <h4>Q1: Why did you choose the MERN stack for SafeRoute AI?</h4>
+      <p>MERN delivers end-to-end JavaScript unity. Node.js with Express handles asynchronous telematics APIs efficiently, MongoDB natively stores JSON documents with flexible schemas, and React 19 provides reactive, component-driven UI updates.</p>
+    </div>
+
+    <div class="qa-box">
+      <h4>Q2: How does the AI Copilot Chatbot generate real-time answers?</h4>
+      <p>The React chatbot component (<code>AiChatbot.jsx</code>) sends user inquiries via HTTP POST to <code>/api/chat</code>. The Express server queries the live MongoDB <code>incidents</code>, <code>bangalore_areas</code>, and <code>alerts</code> collections to compile statistical responses with zero external API dependencies.</p>
+    </div>
+
+    <div class="qa-box">
+      <h4>Q3: How is data validation handled during CRUD operations?</h4>
+      <p>Validation is enforced on two levels: client-side form validation in React preventing empty submissions, and server-side Mongoose schema validation ensuring required fields, type safety, and enum restrictions (<code>High</code>, <code>Moderate</code>, <code>Low</code>).</p>
+    </div>
+
+  </div>
+</body>
+</html>
