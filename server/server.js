@@ -145,7 +145,80 @@ app.post('/predict', (req, res) => {
     });
 });
 
-// 8. System Status & MongoDB Health Check
+// 8. AI Chatbot Assistant API (Context-Aware Urban Intelligence from MongoDB)
+app.post('/api/chat', async (req, res) => {
+    try {
+        const { message } = req.body;
+        if (!message) return res.status(400).json({ error: 'Message is required' });
+
+        const q = message.toLowerCase().trim();
+
+        // 1. Waterlogging / Flood queries
+        if (q.includes('flood') || q.includes('waterlog') || q.includes('rain')) {
+            const floodAlerts = await Alert.find({
+                $or: [
+                    { category: { $regex: 'flood', $options: 'i' } },
+                    { title: { $regex: 'waterlog', $options: 'i' } },
+                    { description: { $regex: 'water', $options: 'i' } }
+                ]
+            });
+
+            if (floodAlerts.length > 0) {
+                const list = floodAlerts.map(a => `• **${a.location}:** ${a.title} (${a.verifiedCount} confirmations)`).join('\n');
+                return res.status(200).json({
+                    reply: `🌧️ **Active Bangalore Flood & Waterlogging Radar (Live from MongoDB):**\n${list}\n\n⚠️ Caution: Stagnant water reported over 2 feet submerged lanes at underpasses. Please take elevated routes.`
+                });
+            }
+            return res.status(200).json({
+                reply: `🌧️ **Bangalore Rain & Drainage Status:**\nCurrently no critical waterlogging emergencies reported in the database. Hebbal underpass and Marathahalli service roads remain monitored.`
+            });
+        }
+
+        // 2. High-Risk / Blackspots Query
+        if (q.includes('high risk') || q.includes('blackspot') || q.includes('danger') || q.includes('accident')) {
+            const highRiskIncidents = await Incident.find({ risk: 'High' }).limit(5);
+            const list = highRiskIncidents.map((i, idx) => `${idx + 1}. **${i.name}** — ${i.accidents || 100}+ accidents (${i.type || 'Hazard'})`).join('\n');
+            return res.status(200).json({
+                reply: `🚨 **Top High-Risk Blackspots in Bangalore (Queried from Database):**\n${list}\n\nDrive cautiously and maintain lane discipline at these multi-vehicle collision clusters.`
+            });
+        }
+
+        // 3. Specific Locality Search
+        const areasMatch = await BangaloreArea.findOne({ name: { $regex: q, $options: 'i' } });
+        const incidentMatch = await Incident.findOne({ name: { $regex: q, $options: 'i' } });
+        const target = incidentMatch || areasMatch;
+
+        if (target) {
+            return res.status(200).json({
+                reply: `📍 **Locality Analysis: ${target.name}**\n- **Risk Rating:** ${target.risk} Risk\n- **Hazard Profile:** ${target.type || 'High Commuter Traffic'}\n- **Annual Collisions:** ${target.accidents || 'N/A'}\n- **Road Surface:** ${target.road || 'Good'} | **Traffic:** ${target.traffic || 'Moderate'}\n- **Zone:** ${target.zone ? `${target.zone} Zone` : 'Greater Bangalore'}\n\n${target.risk === 'High' ? '⚠️ High collision probability during peak hours. Alternative corridors recommended.' : '✅ Corridor is relatively safe for transit.'}`
+            });
+        }
+
+        // 4. Emergency / SOS
+        if (q.includes('emergency') || q.includes('sos') || q.includes('police') || q.includes('ambulance') || q.includes('helpline')) {
+            return res.status(200).json({
+                reply: `🆘 **Bangalore Emergency Helplines:**\n• **Traffic Police Helpline:** 📞 103\n• **Integrated Emergency:** 📞 112\n• **Ambulance Emergency:** 📞 108\n• **BBMP Rain Control Room:** 📞 1533 / 080-22660000\n\nYou can also click the red **🚨 SOS** button to notify your verified emergency contacts.`
+            });
+        }
+
+        // 5. Route recommendations
+        if (q.includes('to') || q.includes('route') || q.includes('direction')) {
+            return res.status(200).json({
+                reply: `🚗 **SafeRoute AI Route Advisor:**\nFor traveling across Bangalore:\n- Avoid **Silk Board Junction** and **KR Puram Tin Factory** during 08:30-11:00 AM and 05:30-09:30 PM.\n- For East Bangalore (Whitefield), use Old Airport Road or Varthur Road instead of congested ORR flyovers.\n- You can simulate exact route risk scores using the **AI Risk Prediction Form** on the homepage!`
+            });
+        }
+
+        // 6. Default Fallback
+        res.status(200).json({
+            reply: `🤖 **SafeRoute AI Copilot:**\nI am connected to your local MongoDB database with **55 Bangalore localities** and **19 blackspots**.\n\nTry asking me:\n- *"Is Silk Board safe right now?"*\n- *"What are the flooded underpasses?"*\n- *"Show top high risk accident spots"*\n- *"Emergency helpline numbers"*`
+        });
+    } catch (error) {
+        console.error('Chatbot error:', error);
+        res.status(500).json({ error: 'Chatbot server error' });
+    }
+});
+
+// 9. System Status & MongoDB Health Check
 app.get('/status', async (req, res) => {
     try {
         const incidentsCount = await Incident.countDocuments();

@@ -18,6 +18,7 @@ import AuthModal from './components/AuthModal'
 import RiskDashboard from './components/RiskDashboard'
 import SafetyAlerts from './components/SafetyAlerts'
 import UserProfile from './components/UserProfile'
+import AiChatbot from './components/AiChatbot'
 import { defaultIncidents, defaultStats } from './data/defaultIncidents'
 import { defaultUser, initialSafetyAlerts } from './data/mockData'
 
@@ -62,6 +63,35 @@ function App() {
   const dismissToast = useCallback((id) => {
     setToasts(prev => prev.filter(t => t.id !== id))
   }, [])
+
+  // ── CSV Export Helper ──
+  const exportToCsv = () => {
+    if (!incidents || incidents.length === 0) {
+      showToast('Notice', 'No incident data to export.', true)
+      return
+    }
+    const headers = ['ID', 'Locality Name', 'Risk Level', 'Hazard Type', 'Road Condition', 'Traffic Density', 'Annual Accidents', 'Latitude', 'Longitude']
+    const rows = incidents.map(i => [
+      i.id || '',
+      `"${(i.name || '').replace(/"/g, '""')}"`,
+      i.risk || '',
+      `"${(i.type || '').replace(/"/g, '""')}"`,
+      i.road || '',
+      i.traffic || '',
+      i.accidents || 0,
+      i.coords?.[0] || '',
+      i.coords?.[1] || ''
+    ])
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
+    const encodedUri = encodeURI(csvContent)
+    const link = document.createElement('a')
+    link.setAttribute('href', encodedUri)
+    link.setAttribute('download', `saferoute_bangalore_blackspots_${Date.now()}.csv`)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    showToast('Success', `Exported ${incidents.length} blackspot records to CSV!`, false)
+  }
 
   // ── Data Fetching with useEffect (MongoDB Backend) ──
   useEffect(() => {
@@ -494,6 +524,14 @@ function App() {
                       searchTerm={searchTerm}
                       onSearchChange={setSearchTerm}
                     />
+                    <button
+                      className="btn btn-secondary"
+                      onClick={exportToCsv}
+                      title="Download blackspots report as CSV file"
+                      style={{ background: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)' }}
+                    >
+                      📥 Export CSV
+                    </button>
                     <button className="btn btn-primary" onClick={handleAddNew}>
                       + Add Incident
                     </button>
@@ -614,6 +652,13 @@ function App() {
           </button>
         </form>
       </Modal>
+
+      {/* SafeRoute AI Copilot Assistant */}
+      <AiChatbot
+        incidents={incidents}
+        bangaloreAreas={filteredIncidents}
+        alerts={safetyAlerts}
+      />
     </div>
   )
 }
