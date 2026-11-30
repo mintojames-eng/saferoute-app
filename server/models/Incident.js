@@ -21,7 +21,7 @@ const incidentSchema = new mongoose.Schema({
     },
     risk: {
         type: String,
-        enum: ['Low', 'Medium', 'High'],
+        enum: ['Low', 'Medium', 'Moderate', 'High', 'low', 'medium', 'moderate', 'high'],
         default: 'Medium'
     },
     type: {
