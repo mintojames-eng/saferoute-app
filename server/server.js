@@ -153,6 +153,19 @@ app.post('/api/chat', async (req, res) => {
 
         const q = message.toLowerCase().trim();
 
+        // 0. Greetings & Identity Queries
+        if (q === 'hi' || q === 'hello' || q === 'hey' || q === 'namaskara' || q.includes('good morning') || q.includes('good evening')) {
+            return res.status(200).json({
+                reply: `Namaskara! 👋 I'm **SafeRoute Copilot**, your real-time Bangalore urban navigation and safety AI assistant.\n\nI am connected live to your **MongoDB database** (` + '`saferoute`' + `) with **55 Bangalore localities** and **19 blackspots**.\n\nTry clicking any quick chip above or ask me:\n• *"Is Silk Board safe right now?"*\n• *"Show top high risk accident spots"*\n• *"Any flooded underpasses?"*\n• *"Emergency helpline numbers"*`
+            });
+        }
+
+        if (q.includes('what is this') || q.includes('who are you') || q.includes('about') || q.includes('help')) {
+            return res.status(200).json({
+                reply: `🛡️ **About SafeRoute AI Copilot:**\nSafeRoute AI is an intelligent road safety platform for Greater Bangalore that shifts navigation from *"Fastest Route"* to *"Safest Route"*.\n\nI analyze live accident blackspots, monsoon flood radar, and road hazards stored in MongoDB to keep commuters safe.\n\nYou can ask me about any Bangalore locality (e.g., *Silk Board, Hebbal, Indiranagar, Whitefield*) or road safety tips!`
+            });
+        }
+
         // 1. Waterlogging / Flood queries
         if (q.includes('flood') || q.includes('waterlog') || q.includes('rain')) {
             const floodAlerts = await Alert.find({
