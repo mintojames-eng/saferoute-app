@@ -3,6 +3,19 @@ import './HeroSection.css'
 function HeroSection({ stats }) {
     return (
         <section id="home" className="hero animate-gradient">
+            {/* Ambient Telemetry Background Video */}
+            <video
+                className="hero-bg-video"
+                autoPlay
+                loop
+                muted
+                playsInline
+                poster="./images/hero-city-telemetry.jpg"
+            >
+                <source src="./videos/saferoute-telemetry-hero.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-bg-overlay"></div>
+
             {/* Glow Orbs */}
             <div className="glow-orb glow-cyan"></div>
             <div className="glow-orb glow-purple"></div>
@@ -66,6 +79,20 @@ function HeroSection({ stats }) {
                                 <p className="mini-stat-value" style={{ color: '#4ade80' }}>{stats.confidenceScore}/100</p>
                             </div>
                         </div>
+
+                        {/* AI Vision Live Preview Banner */}
+                        <a href="#vision-showcase" className="hero-media-preview">
+                            <img
+                                src="./images/blackspot-detection.jpg"
+                                alt="SafeRoute AI Vision Telemetry Preview"
+                                className="hero-preview-thumb"
+                            />
+                            <div className="hero-preview-info">
+                                <span className="hero-preview-tag">▶ AI VISION DEMO</span>
+                                <p className="hero-preview-title">Watch Blackspot &amp; Flood Detection Feed</p>
+                            </div>
+                            <span className="hero-preview-arrow">→</span>
+                        </a>
                     </div>
                 </div>
             </div>

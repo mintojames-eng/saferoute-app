@@ -19,6 +19,7 @@ import RiskDashboard from './components/RiskDashboard'
 import SafetyAlerts from './components/SafetyAlerts'
 import UserProfile from './components/UserProfile'
 import AiChatbot from './components/AiChatbot'
+import MediaShowcase from './components/MediaShowcase'
 import { defaultIncidents, defaultStats } from './data/defaultIncidents'
 import { defaultUser, initialSafetyAlerts } from './data/mockData'
 
@@ -555,6 +556,9 @@ function App() {
 
             {/* Road Conditions */}
             <RoadConditions />
+
+            {/* AI Vision Video & Visual Gallery */}
+            <MediaShowcase />
 
             {/* Safety Recommendations */}
             <SafetyTips />

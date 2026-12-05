@@ -88,6 +88,15 @@ function Navbar({
                                 <button
                                     type="button"
                                     className="nav-btn-link"
+                                    onClick={() => handleNavigate('home', '#vision-showcase')}
+                                >
+                                    🎥 AI Vision
+                                </button>
+                            </li>
+                            <li>
+                                <button
+                                    type="button"
+                                    className="nav-btn-link"
                                     onClick={() => handleNavigate('home', '#safety')}
                                 >
                                     Safety Tips

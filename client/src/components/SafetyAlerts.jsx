@@ -87,6 +87,20 @@ function SafetyAlerts({ alerts, onAddAlert, onVerifyAlert, showToast }) {
                     </button>
                 </div>
 
+                {/* Visual Monsoon & Corridor Alert Banner */}
+                <div className="alerts-visual-banner card">
+                    <img
+                        src="./images/monsoon-flood-radar.jpg"
+                        alt="Monsoon Underpass Waterlogging Telemetry"
+                        className="alerts-banner-img"
+                    />
+                    <div className="alerts-banner-overlay">
+                        <span className="alerts-banner-badge">🌧️ MONSOON FLOOD RADAR ACTIVE</span>
+                        <h3>Underpass &amp; Low-Lying Corridor Monitoring</h3>
+                        <p>Live depth scanning active at Bellandur, Panathur, and KR Circle underpasses. Verify community alerts below to update corridor safety scores.</p>
+                    </div>
+                </div>
+
                 {/* Filters & Search Toolbar */}
                 <div className="alerts-toolbar card">
                     <div className="severity-tabs">
